@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Melodii Personalizate</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f7f3ff;
+            color: #222;
+        }
+
+        header {
+            background: linear-gradient(135deg, #7b2ff7, #f107a3);
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        header h1 {
+            font-size: 42px;
+            margin: 0 0 15px;
+        }
+
+        header p {
+            font-size: 20px;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 20px;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            background: #7b2ff7;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #6020d0;
+        }
+
+        #rezultat {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            background: #f0e8ff;
+            border-radius: 12px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎵 Melodii Personalizate</h1>
+    <p>Creează o melodie unică pentru cineva special</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+
+        <h2>❤️ Creează melodia ta</h2>
+
+        <label>Pentru cine este melodia?</label>
+        <input type="text" id="persoana" placeholder="Ex: Iubita mea">
+
+        <label>Numele persoanei</label>
+        <input type="text" id="nume" placeholder="Ex: Andreea">
+
+        <label>Ocazia</label>
+        <select id="ocazia">
+            <option>Zi de naștere</option>
+            <option>Aniversare</option>
+            <option>Nuntă</option>
+            <option>Cerere în căsătorie</option>
+            <option>Ziua mamei</option>
+            <option>Ziua tatălui</option>
+            <option>Cadou pentru un prieten</option>
+            <option>Altă ocazie</option>
+        </select>
+
+        <label>Povestea pe care vrei să o transformăm în melodie</label>
+        <textarea id="poveste" placeholder="Scrie câteva lucruri despre persoană, amintiri, locuri sau momente importante..."></textarea>
+
+        <label>Stilul muzical</label>
+        <select id="stil">
+            <option>Pop romantic</option>
+            <option>Pop</option>
+            <option>Manele</option>
+            <option>Hip-Hop</option>
+            <option>Rock</option>
+            <option>Dance</option>
+            <option>Baladă</option>
+        </select>
+
+        <button onclick="creeazaMelodia()">
+            🎵 Creează melodia
+        </button>
+
+        <div id="rezultat">
+            <h3>🎉 Super!</h3>
+            <p id="mesaj"></p>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 Melodii Personalizate
+</footer>
+
+<script>
+function creeazaMelodia() {
+
+    const persoana = document.getElementById("persoana").value;
+    const nume = document.getElementById("nume").value;
+    const ocazia = document.getElementById("ocazia").value;
+
+    if (!persoana || !nume) {
+        alert("Te rog completează pentru cine este melodia și numele persoanei.");
+        return;
+    }
+
+    document.getElementById("rezultat").style.display = "block";
+
+    document.getElementById("mesaj").innerText =
+        "Am primit informațiile pentru melodia dedicată lui/ei " +
+        nume + ". Următorul pas va fi să conectăm inteligența artificială pentru a genera versurile și muzica.";
+}
+</script>
+
+</body>
+</html>
